@@ -146,7 +146,7 @@ export function SidebarNav({ isOpen = false, onClose }: SidebarNavProps) {
               AO
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white text-sm font-semibold truncate">Adewale Okafor</p>
+              <p className="text-white text-sm font-semibold truncate">Habeeb Taiwo</p>
               <p className="text-white/40 text-xs truncate">Informal Sector</p>
             </div>
           </div>

@@ -100,8 +100,8 @@ export default function SignupPage() {
               <>
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { id: "firstName", label: "First Name", placeholder: "Adewale" },
-                    { id: "lastName", label: "Last Name", placeholder: "Okafor" },
+                    { id: "firstName", label: "First Name", placeholder: "Habeeb" },
+                    { id: "lastName", label: "Last Name", placeholder: "Taiwo" },
                   ].map((f) => (
                     <div key={f.id} className="space-y-1.5">
                       <label className="text-sm font-semibold text-foreground" htmlFor={f.id}>{f.label}</label>
@@ -137,7 +137,7 @@ export default function SignupPage() {
                   <input
                     id="signup-email"
                     type="email"
-                    placeholder="adewale@email.com"
+                    placeholder="habeeb@email.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full px-4 py-3.5 rounded-xl border border-border bg-white text-sm focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"

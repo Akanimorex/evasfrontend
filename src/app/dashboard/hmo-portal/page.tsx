@@ -222,7 +222,7 @@ export default function HMOPortalPage() {
                 <tbody className="text-gray-900 divide-y divide-gray-100">
                   <tr className="group hover:bg-gray-50/50">
                     <td className="py-3 pl-2">12345678901</td>
-                    <td className="py-3">Adewale Johnson</td>
+                    <td className="py-3">Habeeb Taiwo</td>
                     <td className="py-3">Basic HMO</td>
                     <td className="py-3">Lagos General</td>
                     <td className="py-3">

@@ -64,7 +64,7 @@ export function TopNav({ onMenuClick, title }: TopNavProps) {
               AO
             </div>
             <div className="hidden sm:block text-left">
-              <p className="text-sm font-semibold text-foreground leading-none">Adewale</p>
+              <p className="text-sm font-semibold text-foreground leading-none">Habeeb</p>
               <p className="text-xs text-muted-foreground mt-0.5">Informal Sector</p>
             </div>
             <ChevronDown className={`w-4 h-4 text-muted-foreground hidden sm:block transition-transform duration-200 ${profileOpen ? "rotate-180" : ""}`} />
@@ -86,7 +86,7 @@ export function TopNav({ onMenuClick, title }: TopNavProps) {
                       AO
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-foreground">Adewale Okafor</p>
+                      <p className="text-sm font-semibold text-foreground">Habeeb Taiwo</p>
                       <p className="text-xs text-muted-foreground">Informal Sector</p>
                     </div>
                   </div>

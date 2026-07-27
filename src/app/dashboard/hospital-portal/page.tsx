@@ -155,7 +155,7 @@ export default function HospitalPortalPage() {
                 <tbody className="divide-y divide-gray-100">
                   <tr className="group hover:bg-gray-50/50">
                     <td className="py-3 px-4 text-gray-900">CLM-2025-001</td>
-                    <td className="py-3 px-4 text-gray-900">Adewale Johnson</td>
+                    <td className="py-3 px-4 text-gray-900">Habeeb Taiwo</td>
                     <td className="py-3 px-4 text-gray-600">General Consultation</td>
                     <td className="py-3 px-4 text-[#1B4D3E] font-medium">₦5,000</td>
                     <td className="py-3 px-4 text-gray-600">Nov 4, 2025</td>

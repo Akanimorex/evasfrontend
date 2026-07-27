@@ -29,7 +29,7 @@ export default function ProfilePage() {
               </button>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Adewale Okafor</h2>
+              <h2 className="text-xl font-bold text-white">Habeeb Taiwo</h2>
               <p className="text-white/60 text-sm mt-0.5">Informal Sector User</p>
               <div className="flex items-center gap-2 mt-2">
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "rgba(252,204,3,0.15)", color: "var(--evas-gold-500)" }}>
@@ -53,9 +53,9 @@ export default function ProfilePage() {
           </div>
           <div className="divide-y divide-border">
             {[
-              { icon: User, label: "Full Name", value: "Adewale Okafor" },
+              { icon: User, label: "Full Name", value: "Habeeb Taiwo" },
               { icon: Phone, label: "Phone Number", value: "+234 803 123 4567" },
-              { icon: Mail, label: "Email Address", value: "adewale@email.com" },
+              { icon: Mail, label: "Email Address", value: "habeeb@email.com" },
               { icon: MapPin, label: "State of Origin", value: "Lagos State" },
               { icon: Calendar, label: "Date of Birth", value: "March 15, 1990" },
             ].map((item) => {

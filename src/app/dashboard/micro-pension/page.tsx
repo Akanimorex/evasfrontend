@@ -243,7 +243,7 @@ export default function MicroPensionPage() {
                 <tbody className="divide-y divide-gray-100">
                   <tr className="group hover:bg-gray-50/50">
                     <td className="py-3 px-4 text-gray-900">12345678901</td>
-                    <td className="py-3 px-4 text-gray-900">Adewale Johnson</td>
+                    <td className="py-3 px-4 text-gray-900">Habeeb Taiwo</td>
                     <td className="py-3 px-4 text-gray-600">MP9 Basic</td>
                     <td className="py-3 px-4 text-[#1B4D3E] font-medium">₦1,000</td>
                     <td className="py-3 px-4 text-[#1B4D3E] font-medium">₦125,000</td>

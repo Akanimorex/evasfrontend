@@ -103,7 +103,7 @@ export default function DashboardPage() {
       <div className="flex items-start justify-between mb-8 animate-fade-in-up">
         <div>
           <h1 className="text-2xl font-black tracking-tight text-foreground">
-            Good morning, Adewale 👋
+            Good morning, Habeeb 👋
           </h1>
           <p className="text-muted-foreground text-sm mt-1.5">
             Here's what's happening with your account today
