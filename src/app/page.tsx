@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { Shield, GraduationCap, Landmark, Wifi, Phone, ChevronRight, ArrowRight, Check } from "lucide-react"
 
@@ -53,15 +54,7 @@ export default function LandingPage() {
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm shrink-0"
-              style={{ background: "var(--evas-gold-500)", color: "#0a2e1a" }}
-            >
-              EV
-            </div>
-            <span className="text-xl font-bold tracking-tight" style={{ color: "var(--primary)" }}>
-              ev<span style={{ color: "var(--accent)" }}>a</span>s
-            </span>
+            <Image src="/evas-logo.png" alt="EVAS Logo" width={40} height={40} className="w-10 h-10 object-contain shrink-0" />
           </div>
 
           <div className="flex items-center gap-3">
@@ -252,15 +245,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
             <div className="md:col-span-1">
               <div className="flex items-center gap-3 mb-4">
-                <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm"
-                  style={{ background: "var(--evas-gold-500)", color: "#0a2e1a" }}
-                >
-                  EV
-                </div>
-                <span className="text-xl font-bold">
-                  ev<span style={{ color: "var(--evas-gold-500)" }}>a</span>s
-                </span>
+                <Image src="/evas-logo.png" alt="EVAS Logo" width={40} height={40} className="w-10 h-10 object-contain" />
               </div>
               <p className="text-sm text-white/60 leading-relaxed">
                 A unified digital gateway for health insurance, education savings, and pension services.

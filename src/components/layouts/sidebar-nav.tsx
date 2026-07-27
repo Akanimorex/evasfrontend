@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -59,16 +60,8 @@ export function SidebarNav({ isOpen = false, onClose }: SidebarNavProps) {
         {/* Logo */}
         <div className="px-6 py-6 flex items-center justify-between border-b border-white/[0.07]">
           <Link href="/dashboard" className="flex items-center gap-3 group">
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black shrink-0 transition-transform group-hover:scale-105"
-              style={{ background: "var(--evas-gold-500)", color: "#0a2e1a" }}
-            >
-              EV
-            </div>
+            <Image src="/evas-logo.png" alt="EVAS Logo" width={36} height={36} className="w-9 h-9 object-contain shrink-0 transition-transform group-hover:scale-105" />
             <div>
-              <span className="text-white font-bold text-lg tracking-tight leading-none">
-                ev<span style={{ color: "var(--evas-gold-500)" }}>a</span>s
-              </span>
               <p className="text-[10px] text-white/40 font-medium tracking-wider uppercase mt-0.5">Platform</p>
             </div>
           </Link>

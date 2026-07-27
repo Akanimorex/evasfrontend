@@ -2,6 +2,7 @@
 
 import type React from "react"
 
+import Image from "next/image"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -32,12 +33,8 @@ export function SignupForm() {
   return (
     <Card className="w-full max-w-md bg-white rounded-3xl shadow-lg p-8 md:p-10 border-2 border-primary/20">
       {/* Logo */}
-      <div className="text-center mb-6">
-        <h1 className="text-5xl font-bold tracking-tight">
-          <span className="text-primary">ev</span>
-          <span className="text-accent">a</span>
-          <span className="text-primary">s</span>
-        </h1>
+      <div className="flex justify-center mb-6">
+        <Image src="/evas-logo.png" alt="EVAS Logo" width={72} height={72} className="w-18 h-18 object-contain" />
       </div>
 
       {/* Header */}

@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Eye, EyeOff, ArrowRight, Phone, Lock } from "lucide-react"
 import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -24,8 +25,8 @@ export default function LoginPage() {
       >
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm" style={{ background: "var(--evas-gold-500)", color: "#0a2e1a" }}>EV</div>
-          <span className="text-2xl font-black text-white">ev<span style={{ color: "var(--evas-gold-500)" }}>a</span>s</span>
+          <Image src="/evas-logo.png" alt="EVAS Logo" width={40} height={40} />
+          {/* <span className="text-2xl font-black text-white">ev<span style={{ color: "var(--evas-gold-500)" }}>a</span>s</span> */}
         </div>
 
         {/* Quote */}
@@ -54,8 +55,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md animate-fade-in-up">
           {/* Mobile logo */}
           <div className="flex items-center gap-3 mb-8 lg:hidden">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-sm" style={{ background: "var(--evas-gold-500)", color: "#0a2e1a" }}>EV</div>
-            <span className="text-xl font-black" style={{ color: "var(--primary)" }}>ev<span style={{ color: "var(--accent)" }}>a</span>s</span>
+            <Image src="/evas-logo.png" alt="EVAS Logo" width={36} height={36} className="w-9 h-9 object-contain" />
           </div>
 
           <h1 className="text-3xl font-black tracking-tight text-foreground mb-2">Welcome back</h1>
