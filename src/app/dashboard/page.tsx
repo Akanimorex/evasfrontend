@@ -1,450 +1,304 @@
 "use client"
 
-import { DashboardNav } from "@/components/layouts/dashboard-header"
-import { DashboardFooter } from "@/components/layouts/dashboard-footer"
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Shield, Calendar, Wallet, TrendingUp, Users, AlertCircle, Phone, Smartphone } from "lucide-react"
+import { DashboardShell } from "@/components/layouts/dashboard-shell"
+import {
+  Heart, GraduationCap, Landmark, Wifi, Phone, Wallet,
+  ArrowUpRight, ArrowDownLeft, TrendingUp, Bell, Eye, EyeOff, ChevronRight,
+} from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
+
+const serviceCards = [
+  {
+    href: "/dashboard/wallet",
+    icon: Wallet,
+    label: "Wallet",
+    description: "View balance & transactions",
+    iconBg: "#dcfce7",
+    iconColor: "#16a34a",
+  },
+  {
+    href: "/dashboard/health",
+    icon: Heart,
+    label: "Health Plans",
+    description: "HMO coverage & renewal",
+    iconBg: "#fee2e2",
+    iconColor: "#dc2626",
+  },
+  {
+    href: "/dashboard/education",
+    icon: GraduationCap,
+    label: "Education",
+    description: "Scholarships & savings",
+    iconBg: "#dbeafe",
+    iconColor: "#2563eb",
+  },
+  {
+    href: "/dashboard/retirement",
+    icon: Landmark,
+    label: "Retirement",
+    description: "Pension & savings growth",
+    iconBg: "#ede9fe",
+    iconColor: "#7c3aed",
+  },
+  {
+    href: "/dashboard/buy-data",
+    icon: Wifi,
+    label: "Buy Data",
+    description: "Internet bundles",
+    iconBg: "#ffedd5",
+    iconColor: "#ea580c",
+  },
+  {
+    href: "/dashboard/buy-airtime",
+    icon: Phone,
+    label: "Buy Airtime",
+    description: "Top-up any network",
+    iconBg: "#fef9c3",
+    iconColor: "#ca8a04",
+  },
+]
+
+const recentActivity = [
+  {
+    label: "Health Plan Renewal",
+    sub: "Basic HMO — GreenCare",
+    amount: "-₦1,800",
+    type: "debit",
+    date: "Today",
+    time: "09:14 AM",
+  },
+  {
+    label: "Wallet Top-Up",
+    sub: "Via Safe Haven Bank",
+    amount: "+₦50,000",
+    type: "credit",
+    date: "Yesterday",
+    time: "03:32 PM",
+  },
+  {
+    label: "MTN Airtime",
+    sub: "08031234567",
+    amount: "-₦500",
+    type: "debit",
+    date: "Jul 25",
+    time: "11:05 AM",
+  },
+  {
+    label: "Education Savings",
+    sub: "Children's Fund Deposit",
+    amount: "-₦5,000",
+    type: "debit",
+    date: "Jul 24",
+    time: "08:20 AM",
+  },
+]
 
 export default function DashboardPage() {
-  return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <DashboardNav />
+  const [balanceVisible, setBalanceVisible] = useState(true)
 
-      {/* Demo Banner */}
-      <div className="bg-accent text-accent-foreground">
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex items-center gap-2 text-sm">
-            <Badge variant="secondary" className="bg-primary text-white font-semibold">
-              DEMO
-            </Badge>
-            <span>
-              This is a demonstration of the EVAS Platform. Use the dropdown above to explore different user types and
-              features.
-            </span>
+  return (
+    <DashboardShell title="Dashboard">
+      {/* ── Welcome Header ─────────────────────────────── */}
+      <div className="flex items-start justify-between mb-8 animate-fade-in-up">
+        <div>
+          <h1 className="text-2xl font-black tracking-tight text-foreground">
+            Good morning, Adewale 👋
+          </h1>
+          <p className="text-muted-foreground text-sm mt-1.5">
+            Here's what's happening with your account today
+          </p>
+        </div>
+        <Link
+          href="/dashboard/notifications"
+          className="relative p-2.5 rounded-xl bg-white border border-border hover:bg-muted transition-colors hidden sm:flex items-center justify-center"
+        >
+          <Bell className="w-5 h-5 text-muted-foreground" />
+          <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white" />
+        </Link>
+      </div>
+
+      {/* ── Top Stats Row ───────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+        {/* Balance Card (hero card) */}
+        <div className="balance-card lg:col-span-2 rounded-2xl p-6 text-white relative overflow-hidden animate-fade-in-up delay-75">
+          <div className="relative z-10">
+            <div className="flex items-center justify-between mb-1">
+              <p className="text-white/70 text-sm font-medium">Account Balance</p>
+              <button
+                onClick={() => setBalanceVisible(!balanceVisible)}
+                className="text-white/60 hover:text-white transition-colors p-1"
+              >
+                {balanceVisible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+              </button>
+            </div>
+
+            <div className="mb-1">
+              <span className="text-4xl font-black tracking-tight">
+                {balanceVisible ? "₦128,400.00" : "••••••••"}
+              </span>
+            </div>
+            <p className="text-white/50 text-sm mb-6">Safe Haven · via Shimi · 8098765432</p>
+
+            <div className="flex items-center gap-3">
+              <Link
+                href="/dashboard/wallet"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-90 hover:shadow-lg"
+                style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.2)", backdropFilter: "blur(8px)" }}
+              >
+                Top Up
+              </Link>
+              <Link
+                href="/dashboard/health"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-90"
+                style={{ background: "var(--evas-gold-500)", color: "#0a2e1a" }}
+              >
+                🔄 Renew Plan
+              </Link>
+            </div>
           </div>
+
+          {/* Decorative circles */}
+          <div className="absolute top-0 right-0 w-48 h-48 rounded-full opacity-10 pointer-events-none"
+            style={{ background: "radial-gradient(circle, #FCCC03, transparent)", transform: "translate(30%, -30%)" }} />
+          <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full opacity-[0.06] pointer-events-none"
+            style={{ background: "white", transform: "translate(-30%, 30%)" }} />
+        </div>
+
+        {/* Active Plan Card */}
+        <div className="bg-white rounded-2xl p-6 border border-border flex flex-col justify-between animate-fade-in-up delay-100">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Active Plan</span>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: "var(--success-bg)", color: "var(--success)" }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                Active
+              </span>
+            </div>
+            <h3 className="text-lg font-bold text-foreground mb-0.5">EVAS Family Plus</h3>
+            <p className="text-sm text-muted-foreground mb-4">GreenCare HMO</p>
+
+            <div className="flex items-center justify-between py-3 border-t border-border">
+              <span className="text-sm text-muted-foreground">Renews</span>
+              <span className="text-sm font-semibold text-foreground">2026-08-01</span>
+            </div>
+            <div className="flex items-center justify-between py-3 border-t border-border">
+              <span className="text-sm text-muted-foreground">Premium</span>
+              <span className="text-sm font-bold" style={{ color: "var(--primary)" }}>₦18,500/mo</span>
+            </div>
+          </div>
+
+          <Link
+            href="/dashboard/health"
+            className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold border-2 transition-all hover:bg-secondary"
+            style={{ borderColor: "var(--primary)", color: "var(--primary)" }}
+          >
+            Manage Plan <ChevronRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="flex-1 container mx-auto px-4 py-8">
-        {/* Welcome Section */}
-        <div className="flex justify-between items-start mb-8">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">Welcome Back, Adewale 👋</h1>
-            <p className="text-muted-foreground text-sm mt-1">Manage your health, savings, and services</p>
+      {/* ── Stats Mini Cards ─────────────────────────────── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        {[
+          { label: "This Month Spent", value: "₦7,300", change: "+12%", up: false, icon: ArrowDownLeft },
+          { label: "Renewal In", value: "12 Days", change: "Renew Soon", up: false, icon: Bell, warn: true },
+          { label: "Education Fund", value: "₦45,000", change: "45% of goal", up: true, icon: GraduationCap },
+          { label: "Pension Savings", value: "₦125,000", change: "+8.5% p.a.", up: true, icon: TrendingUp },
+        ].map((stat, i) => {
+          const Icon = stat.icon
+          return (
+            <div key={stat.label} className={`bg-white rounded-2xl p-5 border border-border animate-fade-in-up`} style={{ animationDelay: `${(i + 1) * 50}ms` }}>
+              <div className="flex items-start justify-between mb-3">
+                <p className="text-xs font-medium text-muted-foreground leading-tight">{stat.label}</p>
+                <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${stat.warn ? "bg-orange-100" : "bg-secondary"}`}>
+                  <Icon className={`w-4 h-4 ${stat.warn ? "text-orange-500" : "text-primary"}`} />
+                </div>
+              </div>
+              <p className="text-xl font-black tracking-tight text-foreground">{stat.value}</p>
+              <p className={`text-xs font-medium mt-1 ${stat.up ? "text-green-600" : stat.warn ? "text-orange-500" : "text-red-500"}`}>
+                {stat.change}
+              </p>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* ── Main Content Grid ────────────────────────────── */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        {/* Services Grid */}
+        <div className="xl:col-span-2">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-bold text-foreground">Services</h2>
+            <Link href="/dashboard" className="text-sm font-medium hover:underline" style={{ color: "var(--primary)" }}>
+              View all
+            </Link>
           </div>
-          <Link href="/dashboard/customer-support">
-            <Button className="bg-[#FFC107] hover:bg-[#ffb300] text-black">
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
-                />
-              </svg>
-              Chat with Doctor
-            </Button>
-          </Link>
-        </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {/* Active Plan */}
-          <Link href="/dashboard/active-plan" className="block h-full">
-            <Card className="p-5 bg-white h-full cursor-pointer hover:shadow-md transition-shadow border-transparent hover:border-primary/20">
-              <div className="flex justify-between items-start mb-3">
-                <div>
-                  <p className="text-xs text-muted-foreground mb-1">Active Plan</p>
-                  <p className="text-lg font-bold text-foreground">Basic HMO</p>
-                </div>
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-primary" />
-                </div>
-              </div>
-            </Card>
-          </Link>
-
-          {/* Next Renewal */}
-          <Card className="p-5 bg-white">
-            <div className="flex justify-between items-start mb-3">
-              <div>
-                <p className="text-xs text-muted-foreground mb-1">Next Renewal</p>
-                <p className="text-lg font-bold text-foreground">12 Days</p>
-              </div>
-              <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
-                <Calendar className="w-5 h-5 text-accent" />
-              </div>
-            </div>
-          </Card>
-
-          {/* Wallet Balance */}
-          <Card className="p-5 bg-white">
-            <div className="flex justify-between items-start mb-3">
-              <div>
-                <p className="text-xs text-muted-foreground mb-1">Wallet Balance</p>
-                <p className="text-lg font-bold text-foreground">N2,450</p>
-              </div>
-              <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                <Wallet className="w-5 h-5 text-primary" />
-              </div>
-            </div>
-          </Card>
-
-          {/* This Month */}
-          <Card className="p-5 bg-white">
-            <div className="flex justify-between items-start mb-3">
-              <div>
-                <p className="text-xs text-muted-foreground mb-1">This Month</p>
-                <p className="text-lg font-bold text-foreground">N850</p>
-                <p className="text-xs text-red-500 mt-1 flex items-center gap-1">
-                  <span>↓ 5% vs last month</span>
-                </p>
-              </div>
-              <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
-                <TrendingUp className="w-5 h-5 text-accent" />
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {/* Tabs Section */}
-        <Tabs defaultValue="education-savings" className="mb-8">
-          <TabsList className="bg-gray-100 p-1 h-auto rounded-lg grid grid-cols-4 w-full">
-            <TabsTrigger
-              value="health-plans"
-              className="rounded-md data-[state=active]:bg-[#1B4D3E] data-[state=active]:text-white px-4 py-2 text-sm font-medium transition-all"
-            >
-              Health Plans
-            </TabsTrigger>
-            <TabsTrigger
-              value="education-savings"
-              className="rounded-md data-[state=active]:bg-[#1B4D3E] data-[state=active]:text-white px-4 py-2 text-sm font-medium transition-all"
-            >
-              Education Savings
-            </TabsTrigger>
-            <TabsTrigger
-              value="retirement"
-              className="rounded-md data-[state=active]:bg-[#1B4D3E] data-[state=active]:text-white px-4 py-2 text-sm font-medium transition-all"
-            >
-              Retirement
-            </TabsTrigger>
-            <TabsTrigger
-              value="services"
-              className="rounded-md data-[state=active]:bg-[#1B4D3E] data-[state=active]:text-white px-4 py-2 text-sm font-medium transition-all"
-            >
-              Services
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="health-plans" className="mt-8">
-            {/* Section Header */}
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-lg font-semibold text-foreground">Your Health Insurance</h2>
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary/5 bg-transparent">
-                View All Plans
-              </Button>
-            </div>
-
-            {/* Health Plans Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              {/* Basic HMO Plan */}
-              <Card className="p-6 bg-white relative">
-                <Badge className="absolute top-4 right-4 bg-primary text-white">Active</Badge>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">Basic HMO Plan</h3>
-                <div className="mb-4">
-                  <p className="text-2xl font-bold text-foreground">
-                    N85 <span className="text-sm font-normal text-muted-foreground">/month</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">General consultation, Basic medications</p>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Users className="w-4 h-4" />
-                  <span>1 beneficiaries</span>
-                </div>
-              </Card>
-
-              {/* Family HMO Plan */}
-              <Card className="p-6 bg-white">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">Family HMO Plan</h3>
-                <div className="mb-4">
-                  <p className="text-2xl font-bold text-foreground">
-                    N2,500 <span className="text-sm font-normal text-muted-foreground">/month</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">Up to 4 dependants, Full coverage</p>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Users className="w-4 h-4" />
-                  <span>4 beneficiaries</span>
-                </div>
-              </Card>
-
-              {/* Premium Health Plan */}
-              <Card className="p-6 bg-white">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Shield className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">Premium Health Plan</h3>
-                <div className="mb-4">
-                  <p className="text-2xl font-bold text-foreground">
-                    N5,000 <span className="text-sm font-normal text-muted-foreground">/month</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-1">All services + Specialist care</p>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Users className="w-4 h-4" />
-                  <span>6 beneficiaries</span>
-                </div>
-              </Card>
-            </div>
-
-            {/* Renewal Banner */}
-            <Card className="p-6 bg-white border-2 border-primary/20">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                    <AlertCircle className="w-6 h-6 text-primary" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {serviceCards.map((svc, idx) => {
+              const Icon = svc.icon
+              return (
+                <Link
+                  key={svc.href}
+                  href={svc.href}
+                  className="service-card bg-white rounded-2xl p-5 border border-border flex flex-col items-start gap-3 group animate-fade-in-up"
+                  style={{ animationDelay: `${idx * 60}ms` }}
+                >
+                  <div
+                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110"
+                    style={{ background: svc.iconBg }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: svc.iconColor }} />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground mb-1">Renew Your Plan Today</h3>
-                    <p className="text-sm text-muted-foreground">Your Basic HMO plan expires in 12 days</p>
+                    <p className="text-sm font-bold text-foreground">{svc.label}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{svc.description}</p>
                   </div>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="bg-white rounded-2xl p-6 border border-border animate-fade-in-up delay-200">
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-base font-bold text-foreground">Recent Activity</h2>
+            <Link href="/dashboard/wallet" className="text-xs font-medium hover:underline" style={{ color: "var(--primary)" }}>
+              See all
+            </Link>
+          </div>
+
+          <div className="space-y-4">
+            {recentActivity.map((tx, idx) => (
+              <div key={idx} className="flex items-start gap-3">
+                <div
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                    tx.type === "credit" ? "bg-green-100" : "bg-red-50"
+                  }`}
+                >
+                  {tx.type === "credit" ? (
+                    <ArrowDownLeft className="w-4 h-4 text-green-600" />
+                  ) : (
+                    <ArrowUpRight className="w-4 h-4 text-red-500" />
+                  )}
                 </div>
-                <Button className="bg-[#FFC107] hover:bg-[#ffb300] text-black">Renew Now</Button>
-              </div>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="education-savings" className="mt-8">
-             <div className="mb-6">
-                <p className="text-gray-700 font-medium">Education Savings Plans (MPP)</p>
-             </div>
-
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                {/* Children's Education Fund */}
-                <Card className="p-8 bg-white border-gray-100">
-                   <h3 className="text-gray-700 font-medium mb-8">Children's Education Fund</h3>
-                   
-                   <div className="flex justify-between items-end mb-2">
-                      <div>
-                         <p className="text-sm text-gray-500 mb-1">Current</p>
-                         <p className="text-green-600 font-bold hidden">N45,000</p> {/* Hide for proper alignment trick or just layout below */}
-                      </div>
-                      <div className="text-right">
-                         <p className="text-sm text-gray-500 mb-1">Target</p>
-                         <p className="text-gray-400 font-bold hidden">N100,000</p>
-                      </div>
-                   </div>
-
-                   {/* Custom Labels Layout */}
-                   <div className="relative h-20 mb-2">
-                      <div className="absolute left-0 bottom-8">
-                         <p className="text-xs text-gray-500 mb-1">Current</p>
-                      </div>
-                       <div className="absolute right-0 bottom-8 text-right">
-                         <p className="text-xs text-gray-500 mb-1">Target</p>
-                      </div>
-                      
-                      {/* The bar container */}
-                      <div className="absolute bottom-4 w-full h-3 bg-green-50 rounded-full overflow-hidden">
-                         <div className="h-full bg-[#FFC107] rounded-full" style={{ width: '45%' }}></div>
-                      </div>
-
-                      {/* Amounts */}
-                      <div className="absolute left-0 bottom-8 mb-4">
-                          <p className="text-green-700 font-bold text-lg">N45,000</p>
-                      </div>
-                      <div className="absolute right-0 bottom-8 mb-4">
-                          <p className="text-gray-400 font-bold text-lg">N100,000</p>
-                      </div>
-
-                      <div className="absolute w-full text-center bottom-0">
-                         <span className="text-green-700 text-sm font-medium">45% Complete</span>
-                      </div>
-                   </div>
-                </Card>
-
-                {/* Start New Savings Plan */}
-                <Card className="p-8 bg-white border-gray-100 flex flex-col justify-between">
-                   <div>
-                      <h3 className="text-gray-700 font-medium mb-4">Start New Savings Plan</h3>
-                      <p className="text-gray-500 text-sm mb-6">
-                        Save for your child's future education with flexible monthly contributions from N500
-                      </p>
-                   </div>
-                   <Button className="bg-[#FFC107] hover:bg-[#ffb300] text-black w-full font-medium">
-                      Create Savings Plan
-                   </Button>
-                </Card>
-             </div>
-
-             {/* Renewal Banner (Moved to global or replicated) */}
-             <Card className="p-6 bg-white border-2 border-[#1B4D3E] rounded-xl">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                     {/* Just spacing, design shows clean text */}
-                  </div>
-                  <div className="-ml-12"> {/* fast fix to align text left */}
-                    <h3 className="font-bold text-gray-900 mb-1">Renew Your Plan Today</h3>
-                    <p className="text-sm text-gray-500">Your Basic HMO plan expires in 12 days</p>
-                  </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-foreground leading-tight truncate">{tx.label}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 truncate">{tx.sub}</p>
                 </div>
-                <Button className="bg-[#FFC107] hover:bg-[#ffb300] text-black font-medium px-6">Renew Now</Button>
-              </div>
-            </Card>
-
-          </TabsContent>
-
-          <TabsContent value="retirement" className="mt-8">
-             <div className="mb-6">
-                <p className="text-gray-700 font-medium">Micro Pension Plans</p>
-             </div>
-
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                {/* My Retirement Savings */}
-                <Card className="p-8 bg-white border-gray-100">
-                   <h3 className="text-gray-700 font-medium mb-8">My Retirement Savings</h3>
-                   
-                   <div className="flex justify-between items-end mb-2">
-                      <div>
-                         <p className="text-sm text-gray-500 mb-1">Current</p>
-                         <p className="text-green-600 font-bold hidden">N125,000</p>
-                      </div>
-                      <div className="text-right">
-                         <p className="text-sm text-gray-500 mb-1">Target</p>
-                         <p className="text-gray-400 font-bold hidden">N500,000</p>
-                      </div>
-                   </div>
-
-                   {/* Custom Labels Layout */}
-                   <div className="relative h-20 mb-2">
-                      <div className="absolute left-0 bottom-8">
-                         <p className="text-xs text-gray-500 mb-1">Current</p>
-                      </div>
-                       <div className="absolute right-0 bottom-8 text-right">
-                         <p className="text-xs text-gray-500 mb-1">Target</p>
-                      </div>
-                      
-                      {/* The bar container */}
-                      <div className="absolute bottom-4 w-full h-3 bg-green-50 rounded-full overflow-hidden">
-                         <div className="h-full bg-[#FFC107] rounded-full" style={{ width: '25%' }}></div>
-                      </div>
-
-                      {/* Amounts */}
-                      <div className="absolute left-0 bottom-8 mb-4">
-                          <p className="text-green-700 font-bold text-lg">N125,000</p>
-                      </div>
-                      <div className="absolute right-0 bottom-8 mb-4">
-                          <p className="text-gray-400 font-bold text-lg">N500,000</p>
-                      </div>
-
-                      <div className="absolute w-full text-center bottom-0">
-                         <span className="text-green-700 text-sm font-medium">25% Complete</span>
-                      </div>
-                   </div>
-                </Card>
-
-                {/* Pension Benefits */}
-                <Card className="p-8 bg-[#1B4D3E] border border-[#FFC107] text-white">
-                   <h3 className="text-white/90 font-medium mb-8">Pension Benefits</h3>
-                   
-                   <div className="space-y-4">
-                      <div className="flex justify-between items-center border-b border-white/10 pb-4">
-                         <span className="text-white/80 text-sm">Monthly Contribution:</span>
-                         <span className="text-[#FFC107] font-bold">N1,200</span>
-                      </div>
-                      <div className="flex justify-between items-center border-b border-white/10 pb-4">
-                         <span className="text-white/80 text-sm">Total Saved:</span>
-                         <span className="text-[#FFC107] font-bold">N125,000</span>
-                      </div>
-                      <div className="flex justify-between items-center pt-2">
-                         <span className="text-white/80 text-sm">Est. Returns:</span>
-                         <span className="text-[#FFC107] font-bold">8.5% p.a.</span>
-                      </div>
-                   </div>
-                </Card>
-             </div>
-
-             {/* Renewal Banner */}
-             <Card className="p-6 bg-white border-2 border-[#1B4D3E] rounded-xl">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                  </div>
-                  <div className="-ml-12">
-                    <h3 className="font-bold text-gray-900 mb-1">Renew Your Plan Today</h3>
-                    <p className="text-sm text-gray-500">Your Basic HMO plan expires in 12 days</p>
-                  </div>
+                <div className="text-right shrink-0">
+                  <p className={`text-sm font-bold ${tx.type === "credit" ? "text-green-600" : "text-red-500"}`}>
+                    {tx.amount}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{tx.date}</p>
                 </div>
-                <Button className="bg-[#FFC107] hover:bg-[#ffb300] text-black font-medium px-6">Renew Now</Button>
               </div>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="services" className="mt-8">
-             <div className="mb-6">
-                <p className="text-gray-700 font-medium">Quick Services</p>
-             </div>
-
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                {/* Buy Airtime */}
-                <Card className="p-8 bg-white border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
-                   <div className="w-12 h-12 bg-[#FFC107] rounded-xl flex items-center justify-center mb-6">
-                      <Phone className="w-6 h-6 text-black" />
-                   </div>
-                   <h3 className="font-bold text-gray-900 mb-1">Buy Airtime</h3>
-                   <p className="text-sm text-gray-500">Top up your phone</p>
-                </Card>
-
-                {/* Buy Data */}
-                <Card className="p-8 bg-white border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
-                   <div className="w-12 h-12 bg-[#1B4D3E] rounded-xl flex items-center justify-center mb-6">
-                      <Smartphone className="w-6 h-6 text-white" />
-                   </div>
-                   <h3 className="font-bold text-gray-900 mb-1">Buy Data</h3>
-                   <p className="text-sm text-gray-500">Internet bundles</p>
-                </Card>
-
-                {/* Cable TV */}
-                <Card className="p-8 bg-white border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
-                   <div className="w-12 h-12 bg-[#FFC107] rounded-xl flex items-center justify-center mb-6">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-black"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
-                   </div>
-                   <h3 className="font-bold text-gray-900 mb-1">Cable TV</h3>
-                   <p className="text-sm text-gray-500">DSTV, GOTV, Startimes</p>
-                </Card>
-             </div>
-
-             {/* Renewal Banner */}
-             <Card className="p-6 bg-white border-2 border-[#1B4D3E] rounded-xl">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                  </div>
-                  <div className="-ml-12">
-                    <h3 className="font-bold text-gray-900 mb-1">Renew Your Plan Today</h3>
-                    <p className="text-sm text-gray-500">Your Basic HMO plan expires in 12 days</p>
-                  </div>
-                </div>
-                <Button className="bg-[#FFC107] hover:bg-[#ffb300] text-black font-medium px-6">Renew Now</Button>
-              </div>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </main>
-
-      <DashboardFooter />
-    </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </DashboardShell>
   )
 }
